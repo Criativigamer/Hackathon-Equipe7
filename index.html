@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nutri4Kids - Alimentação Saudável para Crianças</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Fredoka:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo"><img src="Nutri4Kids.png" alt="Nutri4Kids"></div>
+    <nav class="navbar">
+        <a href="#inicio">Início</a>
+        <button class="menu-button" onclick="abrirCardapio()">🍽️ Cardápio</button>
+        <button class="menu-button" onclick="abrirCarrinho()">🛒 Carrinho <span id="contadorCarrinho">0</span></button>
+        <a href="#qualidade">Qualidade</a>
+        <a href="#contato">Contato</a>
+    </nav>
+</header>
+
+<aside class="drawer drawer-right" id="drawerCardapio">
+    <div class="drawer-header">
+        <div>
+            <h2>🍽️ Cardápio Nutri4Kids</h2>
+            <p class="drawer-subtitle">19 opções saudáveis e práticas para escolher!</p>
+        </div>
+        <button class="close-btn" onclick="fecharCardapio()">✖</button>
+    </div>
+    
+    <div class="filtro-tags-container">
+        <span class="filtro-titulo">Filtrar por:</span>
+        <div class="tags-grid">
+            <button class="tag-filter" data-tag="Sem Glúten" onclick="toggleFiltroTag(this)">Sem Glúten</button>
+            <button class="tag-filter" data-tag="Sem Açúcar" onclick="toggleFiltroTag(this)">Sem Açúcar</button>
+            <button class="tag-filter" data-tag="Sem Lactose" onclick="toggleFiltroTag(this)">Sem Lactose</button>
+            <button class="tag-filter" data-tag="Vegetariano" onclick="toggleFiltroTag(this)">Vegetariano</button>
+            <button class="tag-filter" data-tag="Vegano" onclick="toggleFiltroTag(this)">Vegano</button>
+        </div>
+    </div>
+
+    <div id="listaProdutos" class="lista-produtos-menu"></div>
+    
+    <div class="drawer-footer-action">
+        <button class="btn-comprar-menu" onclick="abrirCarrinho()">🛒 Ver Carrinho</button>
+    </div>
+</aside>
+
+<aside class="drawer drawer-right" id="modalDetalhes">
+    <div class="drawer-header-left">
+        <h2 style="font-family: var(--fonte-titulo); font-size: 1.5rem;">✨ Especificações</h2>
+        <button class="close-btn-left" onclick="fecharDetalhes()">⬅ Voltar ao Menu</button>
+    </div>
+    <div id="conteudoDetalhes"></div>
+</aside>
+
+<aside class="drawer drawer-right" id="drawerCarrinho">
+    <div class="drawer-header">
+        <h2>🛒 Meu Carrinho</h2>
+        <button class="close-btn" onclick="fecharCarrinho()">✖</button>
+    </div>
+    <div class="seletor-bairro-box">
+        <label for="bairro-select">Escolha seu bairro:</label>
+        <select id="bairro-select" class="select-bairro">
+            <option value="centro">Centro</option>
+            <option value="santa-monica">Santa Mônica</option>
+            <option value="finotti">Finotti</option>
+            <option value="uuaruaru">Umuarama</option>
+            <option value="granja-marileusa">Granja Marileusa</option>
+            <option value="planalto">Planalto</option>
+        </select>
+        <p class="texto-frete">🚚 Taxa de entrega: R$ 10,00</p>
+    </div>
+    <div class="conteudo-carrinho">
+        <div id="itensCarrinho"></div>
+        <div class="total-box">
+            <h3 id="totalCarrinho">Total: R$ 0,00</h3>
+            <button class="btn-comprar" onclick="comprarWhatsapp()">Finalizar Pedido no WhatsApp</button>
+        </div>
+    </div>
+</aside>
+
+<div class="overlay" id="overlay" onclick="fecharTudo()"></div>
+
+<section id="inicio" class="hero">
+    <div class="hero-content">
+        <span class="hero-badge">🌱 Alimentação Saudável</span>
+        <h1 class="hero-titulo-principal">Nutrindo o futuro</h1>
+        <p class="hero-texto-principal">Alimentação saudável que as crianças realmente gostam. Refeições equilibradas, coloridas e preparadas com muito carinho.</p>
+        <div class="hero-buttons">
+            <button class="btn-primary" onclick="abrirCardapio()">Ver Cardápio</button>
+            <a href="#sobre" class="btn-secondary">Conheça Nossa História</a>
+        </div>
+    </div>
+    <div class="hero-image">
+        <img class="img-hero-destaque" src="kit.jpeg" alt="Crianças felizes">
+    </div>
+</section>
+
+<section class="beneficios">
+    <div class="beneficio">
+        <div class="icone">🍎</div>
+        <h3>Ingredientes Frescos</h3>
+        <p>Utilizamos alimentos selecionados diariamente.</p>
+    </div>
+    <div class="beneficio">
+        <div class="icone">🥕</div>
+        <h3>Nutrição Infantil</h3>
+        <p>Cardápios desenvolvidos para o crescimento saudável.</p>
+    </div>
+    <div class="beneficio">
+        <div class="icone">🚚</div>
+        <h3>Entrega Rápida</h3>
+        <p>Comida fresquinha chegando até sua casa.</p>
+    </div>
+</section>
+
+<section id="qualidade" class="secao-qualidade">
+    <div class="qualidade-texto">
+        <span class="section-tag">✨ Padrão Premium</span>
+        <h2>Alta Qualidade em Cada Mordida</h2>
+        <p>Nossos alimentos são preparados seguindo os mais rigorosos padrões de nutrição infantil. Usamos ingredientes integrais, orgânicos e livres de conservantes industriais para garantir o sabor que eles amam com a saúde que eles precisam.</p>
+        <div class="exemplos-alimentos">
+            <span class="badge-alimento">🧁 Cupcake de Beterraba</span>
+            <span class="badge-alimento">🍪 Bolacha de Aveia</span>
+            <span class="badge-alimento">🍕 Mini Pizza Integral</span>
+            <span class="badge-alimento">🥟 Pastelzinho de Abóbora</span>
+        </div>
+    </div>
+    <div class="qualidade-acao">
+        <button class="btn-grande-menu" onclick="abrirCardapio()">
+            <span class="icone-btn">🍽️</span>
+            ABRIR CARDÁPIO COMPLETO
+        </button>
+    </div>
+</section>
+
+<section id="sobre" class="sobre">
+    <div class="sobre-imagem">
+        <img src="luciana.jpeg" alt="Luciana">
+    </div>
+    <div class="sobre-texto">
+        <span class="section-tag">💜 Nossa História</span>
+        <h2>Quem sou eu?</h2>
+        <p>Olá meu nome é Luciana, eu nasci em Patos, mas eu estou morando em Uberlândia.</p>
+        <p>Sempre tive paixão pela alimentação saudável e pelo cuidado com as crianças. Foi dessa paixão que nasceu a Nutri4Kids, uma empresa criada para mostrar que comida nutritiva também pode ser divertida, colorida e deliciosa.</p>
+        <p>Nosso objetivo é ajudar famílias a oferecerem refeições equilibradas para seus filhos, incentivando hábitos saudáveis desde cedo.</p>
+    </div>
+</section>
+
+<section class="galeria">
+    <h2>Crianças Felizes e Bem Alimentadas</h2>
+    <div class="galeria-grid">
+        <img src="alimentos.jpeg" alt="">
+        <img src="pizza.jpeg" alt="">
+        <img src="70773-alimentacao-saudavel-para-criancas-como-fazer-seu-filho-comer-melhor.jpg" alt="">
+        <img src="cupcake.jpeg" alt="">
+    </div>
+</section>
+
+<section class="avaliacoes">
+    <div class="titulo-avaliacoes">
+        <span class="section-tag">⭐ Avaliações</span>
+        <h2>O que nossos clientes dizem</h2>
+    </div>
+    <div class="carousel">
+        <div class="review active">
+            <img src="https://randomuser.me/api/portraits/women/12.jpg" alt="Cliente">
+            <h3>Meu filho adorou!</h3>
+            <div class="produto-avaliado">Produto: Combo Kids</div>
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <p>As refeições chegaram fresquinhas e muito bem montadas. Meu filho pediu novamente no dia seguinte.</p>
+            <strong>Ana Paula</strong>
+        </div>
+        <div class="review">
+            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Cliente">
+            <h3>Excelente qualidade</h3>
+            <div class="produto-avaliado">Produto: Wrap Saudável</div>
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <p>Muito saboroso e saudável. A entrega foi rápida.</p>
+            <strong>Carlos Henrique</strong>
+        </div>
+        <div class="review">
+            <img src="techers.jpeg" alt="Cliente">
+            <h3>Depoimento TECHERS:</h3>
+            <div class="produto-avaliado">Produto: Combo Kids</div>
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <p>Aqui na TECHERS temos uma lanchonete e os produtos da Nutri4kids são nossas opções saudáveis e ao mesmo tempo muito gostosas. Os alunos amam!</p>
+            <strong>Danielle - Diretora TECHERS</strong>
+        </div>
+    </div>
+</section>
+
+<section id="contato" class="contato">
+    <div class="contato-inner">
+        <div class="contato-texto">
+            <h2>Entre em Contato</h2>
+            <p>Tire dúvidas ou faça seu pedido pelo WhatsApp.</p>
+            <a href="https://wa.me/5534993340676" target="_blank" class="btn-whatsapp"><i class="fab fa-whatsapp"></i> Falar no WhatsApp</a>
+        </div>
+        <div class="contato-mapa">
+            <h3>📍 Nossa Localização</h3>
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d238831.87319580388!2d-48.41897!3d-18.9186!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94a445b0712ce8c1%3A0x2f1c6e97a5c77b2b!2sUberl%C3%A2ndia%2C%20MG!5e0!3m2!1spt-BR!2sbr!4v1718900000000"
+                width="100%"
+                height="260"
+                style="border:0; border-radius:20px; box-shadow: 0 8px 24px rgba(0,0,0,0.12);"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-logo">🥕 Nutri4Kids</div>
+    <p>Alimentação saudável, divertida e nutritiva para crianças.</p>
+    
+    <div class="parceiros-ticker-wrapper">
+        <div class="parceiros-ticker">
+            <img src="logo.png" alt="Parceiro">
+            <img src="images.png" alt="Parceiro">
+            <img src="images (1).png" alt="Parceiro">
+            <img src="images (2).png" alt="Parceiro">
+            <img src="images (3).png" alt="Parceiro">
+            <img src="cot-onco-araguari-1409780897.jpg" alt="Parceiro">
+            <img src="Captura de tela 2026-06-21 135259.png" alt="Parceiro">
+            <img src="col_gio_nacional_logo.jfif" alt="Parceiro">
+            <img src="images (2).jfif" alt="Parceiro">
+            <img src="LEGADO.png" alt="Parceiro">
+            
+            <img src="logo.png" alt="Parceiro">
+            <img src="images.png" alt="Parceiro">
+            <img src="images (1).png" alt="Parceiro">
+            <img src="images (2).png" alt="Parceiro">
+            <img src="images (3).png" alt="Parceiro">
+            <img src="cot-onco-araguari-1409780897.jpg" alt="Parceiro">
+            <img src="Captura de tela 2026-06-21 135259.png" alt="Parceiro">
+            <img src="col_gio_nacional_logo.jfif" alt="Parceiro">
+            <img src="images (2).jfif" alt="Parceiro">
+            <img src="LEGADO.png" alt="Parceiro">
+        </div>
+    </div>
+
+    <small>© 2026 Nutri4Kids - Todos os direitos reservados.</small>
+</footer>
+
+<a href="https://wa.me/5534993340676" class="whatsapp-flutuante" target="_blank" title="Fale Conosco">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<script src="script.js"></script>
+</body>
+</html>
